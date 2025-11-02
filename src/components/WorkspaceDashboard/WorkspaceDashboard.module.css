@@ -1,0 +1,193 @@
+.dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 400px;
+}
+
+/* KPI Cards */
+.kpiGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+}
+
+.kpiCard {
+    padding: 24px;
+    background-color: var(--card-background-color);
+    border: 1px solid var(--mds-color-border-primary);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.kpiLabel {
+    color: var(--mds-color-text-secondary);
+}
+
+.kpiValue {
+    color: var(--mds-color-text-primary);
+}
+
+.kpiSubtext {
+    color: var(--mds-color-text-tertiary);
+    margin-top: 4px;
+}
+
+/* Charts */
+.chartsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 24px;
+}
+
+.chartCard {
+    padding: 24px;
+    background-color: var(--card-background-color);
+    border: 1px solid var(--mds-color-border-primary);
+    border-radius: 8px;
+}
+
+.chartTitle {
+    margin-bottom: 16px;
+}
+
+/* Data Table */
+.tableSection {
+    background-color: var(--card-background-color);
+    border: 1px solid var(--mds-color-border-primary);
+    border-radius: 8px;
+    padding: 24px;
+}
+
+.tableHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.tableControls {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.searchInput {
+    min-width: 300px;
+    padding: 8px 12px;
+    border: 1px solid var(--mds-color-border-primary);
+    border-radius: 4px;
+    background: var(--mds-color-background-primary);
+    color: var(--mds-color-text-primary);
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.searchInput:focus {
+    outline: none;
+    border-color: var(--mds-color-border-focus);
+    box-shadow: 0 0 0 2px var(--mds-color-border-focus-inset);
+}
+
+.searchInput::placeholder {
+    color: var(--mds-color-text-tertiary);
+}
+
+.tableWrapper {
+    overflow-x: auto;
+    border: 1px solid var(--mds-color-border-primary);
+    border-radius: 8px;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.table thead {
+    background-color: var(--card-background-color);
+}
+
+.table th {
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--mds-color-text-primary);
+    border-bottom: 1px solid var(--mds-color-border-primary);
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+}
+
+.table th:hover {
+    background: var(--mds-color-background-tertiary);
+}
+
+.table tbody tr {
+    border-bottom: 1px solid var(--mds-color-border-secondary);
+}
+
+.table tbody tr:hover {
+    background: var(--mds-color-background-secondary);
+}
+
+.table td {
+    padding: 12px 16px;
+    color: var(--mds-color-text-primary);
+}
+
+.pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.paginationButtons {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .kpiGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .chartsGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .searchInput {
+        min-width: 200px;
+    }
+
+    .tableHeader {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .tableControls {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .searchInput {
+        width: 100%;
+    }
+}
+

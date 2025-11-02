@@ -1,5 +1,5 @@
 {
-  "name": "@momentum-design/starter-react",
+  "name": "@momentum-design/vibe-ch-1",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -27,8 +27,13 @@
     "@momentum-design/icons": "0.34.0",
     "@momentum-design/illustrations": "0.2.4",
     "@momentum-design/tokens": "0.7.0",
+    "@types/papaparse": "^5.3.16",
+    "openai": "^6.7.0",
+    "papaparse": "^5.5.3",
     "react": "^19.1.1",
-    "react-dom": "^19.1.1"
+    "react-dom": "^19.1.1",
+    "react-router-dom": "^7.9.4",
+    "recharts": "^3.2.1"
   },
   "devDependencies": {
     "@eslint/js": "^9.33.0",

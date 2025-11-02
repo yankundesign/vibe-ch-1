@@ -1,4 +1,4 @@
-# Momentum Design React Starter Kit
+# vibe-ch-1
 
 This starter repository includes a basic React app setup using [Momentum Design Web Components](https://momentum-design.github.io/momentum-design/en/components/) & [Vite](https://vite.dev/).
 

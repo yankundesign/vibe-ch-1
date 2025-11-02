@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React from 'react'
 import { Avatar, Appheader, Button, Brandvisual, Searchfield, Divider, Badge, Toggle, Text } from '@momentum-design/components/react'
+import { useAssistantUI } from '../../state/assistantUI.tsx';
 import './header.css';
 
 interface HeaderProps {
@@ -10,6 +11,7 @@ interface HeaderProps {
 }
 
 const Header: React.FC<HeaderProps> = ({setIsSideNavExpanded, theme, setTheme}: HeaderProps) => {
+  const { toggleOpen } = useAssistantUI();
 
   const handleSideNavToggle = () => {
     setIsSideNavExpanded((prevState: boolean) => !prevState);
@@ -27,7 +29,7 @@ const Header: React.FC<HeaderProps> = ({setIsSideNavExpanded, theme, setTheme}: 
       <Appheader className="header">
         <div slot="leading" className="leadingSlot">
           <Button variant="tertiary" size={32} prefixIcon="list-menu-bold" aria-label="icon button" onClick={handleSideNavToggle}></Button>
-          <Brandvisual name={`momentum-design-logo-${theme}-bw-horizontal`} className='brandLogo'></Brandvisual>
+          <img src="/webex-suite-wordmark.svg" alt="Webex Suite" className='brandLogo' />
         </div>
         <div slot="center">
           <Searchfield className="searchfield" placeholder='Search'></Searchfield>
@@ -36,7 +38,16 @@ const Header: React.FC<HeaderProps> = ({setIsSideNavExpanded, theme, setTheme}: 
           <Text>{theme === "dark" ? "Dark" : "Light"}</Text>
           <Toggle checked={checked} onChange={handleThemeToggle} ></Toggle>
           <Divider orientation='vertical' variant='gradient'></Divider>
-          <Button variant="tertiary" size={32} aria-label="assistant icon button" className="assistantButton">
+          <Button 
+            variant="tertiary" 
+            size={32} 
+            aria-label="assistant icon button" 
+            className="assistantButton"
+            id="assistantButton"
+            data-testid="assistantButton"
+            aria-controls="assistantPanel"
+            onClick={toggleOpen}
+          >
             <Brandvisual slot="prefix" name="cisco-ai-assistant-color-gradient"></Brandvisual>
           </Button>
           <Divider orientation='vertical' variant='gradient'></Divider>
